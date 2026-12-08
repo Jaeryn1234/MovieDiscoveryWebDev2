@@ -86,7 +86,7 @@ const SignupForm = () => {
             >
                 <div className="flex justify-center">
                     <Image
-                        src="/film-reel.png"
+                        src="/film-reel-purple.png"
                         width={120}
                         height={120}
                         className="h-30 w-30"

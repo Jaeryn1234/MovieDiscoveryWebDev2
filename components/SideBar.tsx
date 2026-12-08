@@ -16,14 +16,14 @@ const SideBar = () => {
         <div className="flex w-full flex-col items-center gap-4 md:justify-center md:gap-9">
             <div className="flex flex-row justify-center items-center">
                 <Image
-                    src="/film-reel.png"
+                    src="/film-reel-purple.png"
                     width={64}
                     height={64}
                     className="h-10 w-10 shrink-0 sm:h-16 sm:w-16" //shrink 0 means the element is not allowed to shrink when there isn't enough space it its flex container
                     alt="Film reel"
                 />
                 <Link className="text-center text-base font-bold text-white hidden sm:inline sm:text-lg" href="/admin">
-                    Movie<span className="text-blue-400">Discovery</span>
+                    Movie<span className="text-violet-400">Discovery</span>
                 </Link>
             </div>
 
