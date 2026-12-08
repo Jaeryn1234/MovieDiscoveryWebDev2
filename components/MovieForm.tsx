@@ -209,7 +209,7 @@ const MovieForm = ({movie, onSave, onHide}: MovieFormProps) => {
             </div>
 
             <div>
-                <label className={labelClass}>Image URL</label>
+                <label className={labelClass}>Image URL (optional)</label>
                 <input
                     type="url"
                     {...register("image_url")}
