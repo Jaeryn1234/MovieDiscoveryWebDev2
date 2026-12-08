@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: Profile describes the shape of a user's profile record.
  * It includes profile and role identifiers, names, active status, and a nested role name.

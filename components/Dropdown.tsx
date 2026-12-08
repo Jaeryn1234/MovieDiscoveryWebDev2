@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: Dropdown presents a selector for genres, release years, or ratings.
  * It receives a topic label and initializes the button with that label.

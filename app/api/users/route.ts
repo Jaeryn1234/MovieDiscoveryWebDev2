@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 4, 2026
  * Program: This route returns profile records for the user-management view.
  * GET receives a request with a bearer token and rejects requests without authorization.

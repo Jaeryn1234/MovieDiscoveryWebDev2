@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: This module validates values submitted by the sign-up form.
  * Its input is an object containing first name, last name, email, password, and confirmation.

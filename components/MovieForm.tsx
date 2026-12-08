@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 4, 2026
  * Program: MovieForm creates a movie or edits an existing movie record.
  * It optionally receives a movie to edit and callbacks for saving or hiding the form.

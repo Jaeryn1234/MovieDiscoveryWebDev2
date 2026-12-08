@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 4, 2026
  * Program: LoginForm collects and submits credentials for an existing account.
  * It receives authentication handlers, session state, profile data, and server errors from AuthContext.

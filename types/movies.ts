@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: Movie describes the shape of a movie record used by the application.
  * It includes the identifier, title, genre, release year, rating, and movie details.

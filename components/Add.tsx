@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 4, 2026
  * Program: Add controls the movie-creation button and form modal.
  * It receives whether the form is open, a callback to change that state, and a refresh callback.

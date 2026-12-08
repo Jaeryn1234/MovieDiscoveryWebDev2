@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: SearchButton provides a presentational button for a search action.
  * It accepts no props and does not currently run a search handler.

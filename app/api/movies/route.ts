@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 4, 2026
  * Program: This route reads movie records and creates new movies.
  * GET accepts no input and returns all movies ordered by release year.

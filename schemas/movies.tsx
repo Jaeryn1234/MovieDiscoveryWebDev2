@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: This module validates movie data submitted by movie forms and API requests.
  * Its input is a movie object containing title, genre, year, rating, and descriptive fields.

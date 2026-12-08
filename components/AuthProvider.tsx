@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 4, 2026
  * Program: AuthProvider shares Supabase authentication and profile data with the application.
  * It receives child components and exposes sign-in, sign-up, and sign-out operations through context.

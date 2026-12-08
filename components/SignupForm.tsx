@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 4, 2026
  * Program: SignupForm collects the details required to create an account.
  * It uses AuthContext for registration, current session and profile data, and server errors.

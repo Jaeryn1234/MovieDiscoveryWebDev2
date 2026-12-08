@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: Browse provides the movie-search area for the browse page.
  * It receives the current query and a callback from its parent component.

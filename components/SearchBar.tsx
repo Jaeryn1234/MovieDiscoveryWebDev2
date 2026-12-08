@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: SearchBar renders a controlled text input for movie searches.
  * It receives the current query, a callback for query changes, and an optional placeholder.

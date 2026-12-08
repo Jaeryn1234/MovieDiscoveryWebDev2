@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: Footer displays the site's company, contact, and copyright information.
  * It accepts no props and uses static text values for its content.

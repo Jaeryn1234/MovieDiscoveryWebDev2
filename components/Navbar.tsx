@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: Navbar provides the main site navigation and account actions.
  * It reads the active session, profile, and logout action from AuthContext.

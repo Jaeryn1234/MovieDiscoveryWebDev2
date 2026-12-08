@@ -1,5 +1,5 @@
 /**
- * Author: Jaeyrn
+ * Author: Jaeryn
  * Date: December 1, 2026
  * Program: This module validates profile fields used when creating or updating a profile.
  * Its input is an object with first name, last name, and role identifier values.
