@@ -1,5 +1,15 @@
+/**
+ * Author: Jaeryn
+ * Date: December 1, 2026
+ * Program: This module validates values submitted by the sign-in form.
+ * Its input is an object containing an email address and password.
+ * Zod trims and validates the email and checks that the password meets its minimum length.
+ * Successful parsing returns the validated credentials; invalid input returns validation issues.
+ * SignInForm is inferred from the schema for use by the sign-in form.
+ */
 import {z} from "zod";
 
+// Validate the email and password fields accepted by sign-in.
 export const signInSchema = z.object({
     email: z
         .string()
@@ -11,6 +21,7 @@ export const signInSchema = z.object({
 });
 
 
+// TypeScript form type inferred from the runtime validation schema.
 export type SignInForm = z.infer<typeof signInSchema>;
 
 

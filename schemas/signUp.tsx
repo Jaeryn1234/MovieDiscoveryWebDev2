@@ -1,5 +1,15 @@
+/**
+ * Author: Jaeryn
+ * Date: December 1, 2026
+ * Program: This module validates values submitted by the sign-up form.
+ * Its input is an object containing first name, last name, email, password, and confirmation.
+ * Zod trims the names and email, checks required lengths and email format, and compares passwords.
+ * Successful parsing returns validated values; invalid input returns field-specific issues.
+ * SignUpForm is inferred from the schema so form code uses the same validated shape.
+ */
 import {z} from "zod";
 
+// Validate and normalize sign-up fields, including matching password values.
 export const signUpSchema = z.object({
     first_name: z
         .string()
@@ -27,4 +37,5 @@ export const signUpSchema = z.object({
     path: ['confirm_password']
 });
 
+// TypeScript form type inferred from the runtime validation schema.
 export type SignUpForm = z.infer<typeof signUpSchema>;

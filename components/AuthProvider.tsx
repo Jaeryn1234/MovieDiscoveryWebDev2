@@ -1,5 +1,14 @@
 "use client";
 
+/**
+ * Author: Jaeryn
+ * Date: December 4, 2026
+ * Program: AuthProvider shares Supabase authentication and profile data with the application.
+ * It receives child components and exposes sign-in, sign-up, and sign-out operations through context.
+ * It listens for session changes and fetches the matching profile when a user is signed in.
+ * Authentication or profile errors are logged or stored for the forms to display.
+ * It renders its children inside AuthContext with the current session, profile, and handlers.
+ */
 import {useRouter} from "next/navigation";
 import {SignInForm} from "@/schemas/signIn";
 import {SignUpForm} from "@/schemas/signUp";
@@ -8,6 +17,7 @@ import {createContext, useEffect, useState} from "react";
 import {Session} from "@supabase/supabase-js";
 import {supabase} from "@/lib/supabase";
 
+// Define the session data and authentication operations available to consumers.
 interface AuthContextValue {
     session: Session | null;
     profile: Profile | null;
@@ -17,6 +27,7 @@ interface AuthContextValue {
     handleSignUp: (data: SignUpForm) => Promise<void>;
 };
 
+// Provide safe initial context values before the provider loads.
 export const AuthContext = createContext<AuthContextValue>({
     session: null,
     profile: null,
@@ -27,11 +38,13 @@ export const AuthContext = createContext<AuthContextValue>({
 });
 
 const AuthProvider = ({children}: {children: React.ReactNode}) => {
+    // Keep authentication, profile, and form error state for the whole application.
     const [session, setSession] = useState<Session | null>(null);
     const [profile, setProfile] = useState<Profile | null>(null);
     const [serverError, setServerError] = useState("");
     const router = useRouter();
 
+    // Submit credentials and registration details to Supabase Auth.
     const handleSignIn = async (data: SignInForm) => {
         setServerError("");
 
@@ -63,6 +76,7 @@ const AuthProvider = ({children}: {children: React.ReactNode}) => {
         }
     };
 
+    // End the Supabase session and return the user to the public home page.
     const handleLogOut = async () => {
         const {error} = await supabase.auth.signOut();
 
@@ -74,6 +88,7 @@ const AuthProvider = ({children}: {children: React.ReactNode}) => {
         router.replace("/");
     };
 
+    // Keep local session state synchronized with Supabase authentication events.
     useEffect(() => {
         const {data} = supabase.auth.onAuthStateChange((event, newSession) => {
             setSession(newSession);
@@ -82,7 +97,7 @@ const AuthProvider = ({children}: {children: React.ReactNode}) => {
         return () => data.subscription.unsubscribe();
     }, []);
 
-    //returns profile name
+    // Load the signed-in user's profile whenever the session changes.
     useEffect(() => {
         const getProfile = async () => {
             if(!session){
@@ -104,6 +119,7 @@ const AuthProvider = ({children}: {children: React.ReactNode}) => {
         };
         getProfile();
     }, [session]);
+    // Provide the current authentication state and operations to child components.
     return <AuthContext value={{session, profile, serverError, handleLogOut, handleSignIn, handleSignUp}}>{children}</AuthContext>;
 };
 
