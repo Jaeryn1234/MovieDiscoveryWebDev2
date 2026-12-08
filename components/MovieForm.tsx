@@ -131,7 +131,7 @@ const MovieForm = ({movie, onSave, onHide}: MovieFormProps) => {
     return(
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="mx-auto w-full max-w-5xl p-6 mt-8 mb-4 bg-white rounded-xl border border-slate-200 max-h-[80vh] overflow-y-auto [scrollbar-width:none]"
+            className="mx-auto w-full max-w-5xl p-6 mt-8 mb-4 bg-white rounded-xl border border-slate-200 max-h-[80vh] overflow-y-auto scrollbar-none"
             
         >
 

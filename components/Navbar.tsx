@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {useContext} from "react";
 import { AuthContext } from "@/components/AuthProvider";
 
@@ -18,8 +19,10 @@ const Navbar = () => {
         <header className="relative bg-[#0A101E] border-b-[1px] border-slate-500">
             <div className="w-full mx-auto flex flex-row items-center justify-between px-6 h-20">
                 <div className="flex flex-row justify-center items-center gap-2">
-                    <img
+                    <Image
                         src="/film-reel.png"
+                        width={64}
+                        height={64}
                         className="h-16 w-16"
                         alt="Film reel"
                     />
