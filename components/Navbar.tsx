@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import {useContext} from "react";
+import { AuthContext } from "@/components/AuthProvider";
+
+const navData = [
+    {url: "/", text: "Home"},
+    {url: "/browse", text: "Browse"},
+    {url: "/signIn", text: "Sign in"},
+    {url: "/signUp", text: "Sign up"},
+];
+
+const Navbar = () => {
+    const {session, profile, handleLogOut} = useContext(AuthContext);
+    const links = "flex h-12 w-12 sm:h-15 sm:w-20 sm:p-3 sm:text-sm items-center justify-center rounded-xl px-1 py-3 text-center text-xs text-white transition hover:bg-[#673FC7]";
+    return (
+        <header className="relative bg-[#0A101E] border-b-[1px] border-slate-500">
+            <div className="w-full mx-auto flex flex-row items-center justify-between px-6 h-20">
+                <div className="flex flex-row justify-center items-center gap-2">
+                    <img
+                        src="/film-reel.png"
+                        className="h-16 w-16"
+                        alt="Film reel"
+                    />
+                    <Link 
+                        className="text-center text-base font-bold text-white sm:text-lg" 
+                        href={session ? "/users" : "/"}
+                    >
+                        Movie<span className="text-blue-400">Discovery</span>
+                    </Link>
+                </div>
+
+
+                {session ? (
+                    <div className="flex items-center gap-3">
+
+                        <Link className={links} href="/users">Home</Link>
+
+                        <Link className={links} href="/browse">Browse</Link>
+
+                        <button
+                            onClick={handleLogOut}
+                            className="text-sm font-semibold text-white border border-slate-300 px-3 py-1 rounded-full cursor-pointer"
+                        >
+                            Log Out 
+                        </button>
+                    </div>
+                ) : (
+                    <nav className="flex gap-4">
+                        {
+                            navData.map((nav) => (
+                                <div
+                                    key={nav.url}
+                                    className={links}
+                                >
+                                    <Link className="whitespace-nowrap" href={nav.url}>
+                                        {nav.text}
+                                    </Link>
+                                </div>
+                            ))
+                            
+                        }
+                </nav>
+                )}
+            </div>
+        </header>
+    );
+};
+export default Navbar;

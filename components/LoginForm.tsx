@@ -1,0 +1,117 @@
+"use client";
+import Link from "next/link";
+import {useContext, useEffect} from "react";
+import {useRouter} from 'next/navigation';
+import {useForm, SubmitHandler} from 'react-hook-form';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {signInSchema, SignInForm} from '@/schemas/signIn';
+import {AuthContext} from "@/components/AuthProvider";
+
+const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 text-white focus:border-blue-500 focus:outline-none";
+const errorClass = "text-sm text-rose-600 mt-1";
+
+const LoginForm = () => {
+    const {session, profile, serverError, handleSignIn} = useContext(AuthContext);
+    const router = useRouter();
+
+    const {
+        register,
+        handleSubmit,
+        formState: {errors},
+    } = useForm <SignInForm>({
+        resolver: zodResolver(signInSchema),
+        defaultValues: {
+            email: "",
+            password: "",
+        },
+    });
+
+    const onSubmit: SubmitHandler<SignInForm> = async (data) => {
+        await handleSignIn(data);
+    };
+
+    useEffect(() => {
+        if (session && profile) {
+            if(profile.role_id === 1){
+                router.replace("/admin"); 
+            } else if (profile.role_id === 2){
+                router.replace("/users");
+            }
+        }
+    }, [session, profile, router]);
+
+    return (
+        <section className="relative flex min-h-screen w-full items-center justify-center">
+
+            <img
+                src="/signin.png"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+                alt="Movie background"
+            />
+
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="z-10 flex w-[min(90vw,32rem)] flex-col rounded-xl border border-slate-300 bg-[#0A101E] px-6 py-2"
+            >
+                <div className="flex justify-center">
+                    <img
+                        src="/film-reel.png"
+                        className="h-30 w-30"
+                        alt="Film reel"
+                    />
+                </div>
+
+                <div className="flex flex-col gap-4">
+                    <div className="text-white flex flex-col justify-center items-center">
+                        <h1 className="font-bold text-3xl mb-1">Welcome Back!</h1>
+                        <p className="text-slate-300">Sign in to continue to Movie Discovery!</p>
+                    </div>
+                    <div>
+                        <input 
+                            type="email" 
+                            placeholder="Email Address"
+                            {...register("email")} 
+                            className={fieldClass}
+                        />
+                        {errors.email && <p className={errorClass}>{errors.email.message}</p>}
+                    </div>
+
+                    <div>
+                        <input 
+                            type="password" 
+                            placeholder="Password"
+                            {...register("password")} 
+                            className={fieldClass}
+                        />
+                        {errors.password && <p className={errorClass}>{errors.password.message}</p>}
+                    </div>
+
+                    <p className="text-sm text-rose-700 mb-2">{serverError}</p>
+                    
+                    <div className="flex flex-row">
+                        <button
+                            type="submit"
+                            className="w-full rounded-lg bg-blue-600 px-4 py-2 mt-4 font-semibold text-white hover:bg-blue-700 transition cursor-pointer"
+                        >
+                            Sign In
+                        </button>
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center mb-5">
+                        <div className="flex flex-row items-center gap-3 w-full">
+                            <span className="flex-1 border-t border-slate-600"></span>
+                            <p className="text-slate-400">or</p>
+                            <span className="flex-1 border-t border-slate-600"></span>
+                        </div>
+                        <p className="text-slate-400 mt-4">Don't have an account? <Link href="/signUp" className="text-blue-600 hover:underline transition">Sign Up</Link></p>
+                    </div>
+                </div>
+
+            </form>
+
+
+        </section>
+    );
+};
+
+export default LoginForm;
