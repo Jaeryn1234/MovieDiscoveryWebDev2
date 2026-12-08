@@ -1,9 +1,7 @@
+import { redirect } from "next/navigation";
+
 const AdminPage = () => {
-    return (
-        <main className="min-h-screen mx-auto ">
-            
-        </main>
-    );
+    redirect("/admin/movies");
 };
 
 export default AdminPage;
