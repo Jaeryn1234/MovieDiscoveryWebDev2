@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { supabaseAs } from "@/lib/supabase";
+import { supabase, supabaseAs } from "@/lib/supabase";
+import { Movie } from "@/types/movies";
 
 const watchlistSchema = z.object({
   movie_id: z.number().int().positive(),
@@ -13,17 +14,40 @@ export const GET = async (request: Request) => {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  // RLS only returns rows that belong to this user
-  const { data, error } = await supabaseAs(authHeader)
+  // 1. Which movies did this user save? RLS only returns rows that belong to this user.
+  const { data: saved, error } = await supabaseAs(authHeader)
     .from("watchlist")
-    .select("created_at, movies(*)")
+    .select("movie_id")
     .order("created_at", { ascending: false });
 
   if (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
 
-  return Response.json(data.map((row) => row.movies).filter((movie) => movie !== null));
+  if (saved.length === 0) {
+    return Response.json([]);
+  }
+
+  // 2. Get the details of those movies. Movies are public, so the normal client can read them.
+  // (Two simple queries instead of one joined query, so this still works if the link
+  // between the watchlist and movies tables is ever lost again.)
+  const movieIds: number[] = saved.map((row) => row.movie_id);
+
+  const { data: movies, error: moviesError } = await supabase
+    .from("movies")
+    .select("*")
+    .in("id", movieIds);
+
+  if (moviesError) {
+    return Response.json({ error: moviesError.message }, { status: 500 });
+  }
+
+  // Keep the watchlist order (newest first). Movies that were deleted are skipped.
+  const watchlist = movieIds
+    .map((id) => movies.find((movie: Movie) => movie.id === id))
+    .filter((movie) => movie !== undefined);
+
+  return Response.json(watchlist);
 };
 
 // Adds a movie to the signed-in user's watchlist
