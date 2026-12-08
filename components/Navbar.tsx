@@ -1,10 +1,20 @@
 "use client";
 
+/**
+ * Author: Jaeyrn
+ * Date: December 1, 2026
+ * Program: Navbar provides the main site navigation and account actions.
+ * It reads the active session, profile, and logout action from AuthContext.
+ * Signed-in users see customer links, while admins also receive an admin link.
+ * Visitors without a session see the public home, browse, sign-in, and sign-up links.
+ * It renders the appropriate navigation set for the current authentication state.
+ */
 import Link from "next/link";
 import Image from "next/image";
 import {useContext} from "react";
 import { AuthContext } from "@/components/AuthProvider";
 
+// Public links shown when there is no active session.
 const navData = [
     {url: "/", text: "Home"},
     {url: "/browse", text: "Browse"},
@@ -13,8 +23,11 @@ const navData = [
 ];
 
 const Navbar = () => {
+    // Read authentication state and the action used by the logout button.
     const {session, profile, handleLogOut} = useContext(AuthContext);
     const links = "flex h-12 w-12 sm:h-15 sm:w-20 sm:p-3 sm:text-sm items-center justify-center rounded-xl px-1 py-3 text-center text-xs text-white transition hover:bg-[#673FC7]";
+
+    // Render session-aware navigation and account actions.
     return (
         <header className="relative bg-[#0A101E] border-b border-slate-500">
             <div className="w-full mx-auto flex flex-row items-center justify-between px-6 h-20">

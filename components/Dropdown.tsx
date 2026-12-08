@@ -1,8 +1,18 @@
 "use client"
 
+/**
+ * Author: Jaeyrn
+ * Date: December 1, 2026
+ * Program: Dropdown presents a selector for genres, release years, or ratings.
+ * It receives a topic label and initializes the button with that label.
+ * It builds the available options based on the topic and current year.
+ * Selecting an option updates the local label and closes the menu.
+ * It renders the selector button and a scrollable list of options.
+ */
 import {useState} from 'react';
 import {FaCaretDown} from 'react-icons/fa';
 
+// The topic determines which set of choices the selector displays.
 interface DropdownProps {
     topic: string;
 }
@@ -10,22 +20,19 @@ interface DropdownProps {
 //Dropdown code reference: https://www.geeksforgeeks.org/nextjs/create-dropdowns-ui-with-next-js-and-tailwind-css/
 //also used some ai for helping implement dropdown when there are multiple buttons like genre, release year, and rating
 const Dropdown = ({topic}: DropdownProps) => {
-    //Stores whether the dropdown is open or closed
+    // Track menu visibility and the option displayed on the button.
     const [isOpen, setIsOpen] = useState(false);
-
-    // Stores the selected option
     const [selected, setSelected] = useState(topic);
 
     //the year options are only shown after the user opens the dropdown in the browser, so reading the date here is safe
     const currentYear = new Date().getFullYear();
 
-    // Genre options
+    // Define the choices for each supported topic.
     const genres = [
         'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Horror',
         'Musical', 'Mystery', 'Romance', 'Science Fiction (Sci-Fi)', 'Sport', 'Thriller', 'War', 'Western'
     ];
 
-    // Release year options
     const releaseYear = () => {
         const years = [];
 
@@ -36,28 +43,27 @@ const Dropdown = ({topic}: DropdownProps) => {
         return years;
     };
 
-    // Star rating options
     const rating = ['5.0+ ⭐', '4.5+ ⭐', '4.0+ ⭐',
                     '3.5+ ⭐', '3.0+ ⭐', '2.5+ ⭐',
                     '2.0+ ⭐', '1.5+ ⭐', '1.0+ ⭐'];
 
-    // Decides which options to display
+    // Select the relevant choices based on the topic prop.
     const options =
         topic === 'Genre' ? genres :
         topic === 'Release Year' ? releaseYear() :
         rating;
 
-    //Controls whether the dropdown opens or closes
+    // Toggle the menu and update the label when an option is selected.
     const toggleDropdown = () => {
         setIsOpen(!isOpen);
     };
 
-    //Handles what happens when the user selects an option
     const handleSelect = (option: string | number) => {
         setSelected(String(option)); //like 'Action' or 2026 (handleSelect(2026))
         setIsOpen(false); //closes the dropdown after the user selects an option
     };
 
+    // Render the selector and its conditional options menu.
     return (
         //Uses relative ebcause dropdown menu later uses absolute
         <div className="relative">

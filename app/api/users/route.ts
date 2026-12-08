@@ -1,5 +1,15 @@
+/**
+ * Author: Jaeyrn
+ * Date: December 4, 2026
+ * Program: This route returns profile records for the user-management view.
+ * GET receives a request with a bearer token and rejects requests without authorization.
+ * It queries profiles with their related role names and sorts the results by last name.
+ * The response contains the profile list as JSON, or an error message with an HTTP status.
+ * The database's row-level security applies the signed-in user's access permissions.
+ */
 import { supabaseAs } from "@/lib/supabase";
 
+// Read the authorized user's profile list, including related role names.
 export const GET = async (request: Request) => {
     // Get the user's authorization token
     const authHeader = request.headers.get("Authorization");

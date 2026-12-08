@@ -1,4 +1,14 @@
 "use client";
+
+/**
+ * Author: Jaeyrn
+ * Date: December 4, 2026
+ * Program: LoginForm collects and submits credentials for an existing account.
+ * It receives authentication handlers, session state, profile data, and server errors from AuthContext.
+ * React Hook Form and the sign-in Zod schema validate the email and password before submission.
+ * After authentication, users are routed according to their profile role.
+ * It renders the sign-in form, validation messages, server errors, and a sign-up link.
+ */
 import Link from "next/link";
 import Image from "next/image";
 import {useContext, useEffect} from "react";
@@ -12,9 +22,11 @@ const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 text-whi
 const errorClass = "text-sm text-rose-600 mt-1";
 
 const LoginForm = () => {
+    // Read authentication state and prepare navigation after successful sign-in.
     const {session, profile, serverError, handleSignIn} = useContext(AuthContext);
     const router = useRouter();
 
+    // Configure controlled form registration and schema-based validation.
     const {
         register,
         handleSubmit,
@@ -27,10 +39,12 @@ const LoginForm = () => {
         },
     });
 
+    // Send validated credentials to the shared authentication provider.
     const onSubmit: SubmitHandler<SignInForm> = async (data) => {
         await handleSignIn(data);
     };
 
+    // Route authenticated users to the area for their role.
     useEffect(() => {
         if (session && profile) {
             if(profile.role_id === 1){
@@ -41,6 +55,7 @@ const LoginForm = () => {
         }
     }, [session, profile, router]);
 
+    // Render credential fields, feedback, and account navigation.
     return (
         <section className="relative flex min-h-screen w-full items-center justify-center">
 
