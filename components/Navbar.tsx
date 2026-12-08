@@ -39,6 +39,8 @@ const Navbar = () => {
 
                         <Link className={links} href="/browse">Browse</Link>
 
+                        <Link className={links} href="/watchlist">Watchlist</Link>
+
                         <button
                             onClick={handleLogOut}
                             className="text-sm font-semibold text-white border border-slate-300 px-3 py-1 rounded-full cursor-pointer"

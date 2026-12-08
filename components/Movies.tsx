@@ -7,12 +7,12 @@ import { AuthContext } from "@/components/AuthProvider";
 import SearchBar from "@/components/SearchBar";
 import Add from "@/components/Add";
 import MoviesList from "@/components/MoviesList";
+import GenreChips from "@/components/GenreChips";
+import MoviePoster from "@/components/MoviePoster";
+import MovieDetails from "@/components/MovieDetails";
+import { getAllGenres } from "@/lib/genres";
 
-interface MoviesProp {
-    browseQuery?: string;
-}
-
-const Movies = ({ browseQuery }: MoviesProp) => {
+const Movies = () => {
     // ----- State -----
     const [movies, setMovies] = useState<Movie[]>([]);
     const [loading, setLoading] = useState(true);
@@ -20,8 +20,12 @@ const Movies = ({ browseQuery }: MoviesProp) => {
     const [loadError, setLoadError] = useState("");
     const [showAddForm, setShowAddForm] = useState(false);
     const [addedMovieRefresh, setAddedMovieRefresh] = useState(false);
-    const [adminQuery, setAdminQuery] = useState("");
-    const searchQuery = browseQuery ?? adminQuery; //got from ai to make it reusable
+    const [query, setQuery] = useState(""); // what the user typed in the search bar
+    const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null); // movie shown in the details pop-up (null = closed)
+    const [selectedGenre, setSelectedGenre] = useState("All");
+    const chipGenres = getAllGenres(movies); // genres for the filter chips
+    // Go back to "All" if the selected genre no longer has any movies (e.g. its last movie was deleted)
+    const activeGenre = chipGenres.includes(selectedGenre) ? selectedGenre : "All";
     const { profile } = useContext(AuthContext);
     const isAdmin = profile?.role_id === 1;
     const genres: string[] = [];
@@ -84,35 +88,37 @@ const Movies = ({ browseQuery }: MoviesProp) => {
                 <p className="text-center text-slate-500">No movies yet.</p>
             )}
 
-            {isAdmin ? (
+            {isAdmin || browsePage ? (
                 <>
                     <div className="mt-5 flex flex-row items-center gap-3">
                         <SearchBar
-                            query={adminQuery}
-                            setQuery={setAdminQuery}
+                            query={query}
+                            setQuery={setQuery}
                         />
-                        <div className="mb-7">
-                            <Add
-                                showForm={showAddForm}
-                                setShowForm={setShowAddForm}
-                                onMovieAdded={() => setAddedMovieRefresh((value) => !value)}
-                            />
-                        </div>
+                        {isAdmin && (
+                            <div className="mb-7">
+                                <Add
+                                    showForm={showAddForm}
+                                    setShowForm={setShowAddForm}
+                                    onMovieAdded={() => setAddedMovieRefresh((value) => !value)}
+                                />
+                            </div>
+                        )}
                     </div>
+
+                    {chipGenres.length > 0 && (
+                        <GenreChips
+                            genres={chipGenres}
+                            selectedGenre={activeGenre}
+                            setSelectedGenre={setSelectedGenre}
+                        />
+                    )}
 
                     <MoviesList
                         movies={movies}
-                        query={searchQuery}
-                        editingMovie={editingMovie}
-                        setEditingMovie={setEditingMovie}
-                        setMovies={setMovies}
-                    />
-                </>
-            ) : browsePage ? (
-                <>
-                    <MoviesList
-                        movies={movies}
-                        query={searchQuery}
+                        query={query}
+                        selectedGenre={activeGenre}
+                        onSelectMovie={setSelectedMovie}
                         editingMovie={editingMovie}
                         setEditingMovie={setEditingMovie}
                         setMovies={setMovies}
@@ -136,28 +142,13 @@ const Movies = ({ browseQuery }: MoviesProp) => {
                                             : "border-slate-200")
                                     }
                                 >
-                                    {/* Show fallback text when the poster is missing or fails to load. */}
-                                    <div className="relative mx-auto mb-4 aspect-[2/3] w-full max-w-95 overflow-hidden rounded-lg">
-                                        {movie.image_url && (
-                                            <img
-                                                src={movie.image_url}
-                                                alt={"Poster for " + movie.title}
-                                                className="absolute inset-0 h-full w-full object-contain"
-                                                onError={(e) => { //got from ai because we haven't dealt with storing images from supabase. this handles errors
-                                                    e.currentTarget.classList.add("hidden");
-                                                    e.currentTarget.nextElementSibling?.classList.remove("hidden");
-                                                }}
-                                            />
-                                        )}
-                                        <span
-                                            className={
-                                                "absolute inset-0 flex items-center justify-center text-sm text-slate-400" +
-                                                (movie.image_url ? " hidden" : "")
-                                            }
-                                        >
-                                            No picture
-                                        </span>
-                                    </div>
+                                    {/* Clicking the poster opens the movie's details */}
+                                    <MoviePoster
+                                        title={movie.title}
+                                        imageUrl={movie.image_url}
+                                        onClick={() => setSelectedMovie(movie)}
+                                        className="mx-auto mb-4 max-w-95"
+                                    />
 
                                     <div className="rounded-lg bg-blue-100 p-3">
                                         <p className="text-sm md:text-lg font-bold text-slate-900 mb-2">{movie.title}</p>
@@ -180,6 +171,10 @@ const Movies = ({ browseQuery }: MoviesProp) => {
                     </section>
                 ))
             ) : null}
+
+            {selectedMovie && (
+                <MovieDetails movie={selectedMovie} onClose={() => setSelectedMovie(null)} />
+            )}
         </section>
     );
 };
