@@ -16,11 +16,11 @@ const Navbar = () => {
     const {session, profile, handleLogOut} = useContext(AuthContext);
     const links = "flex h-12 w-12 sm:h-15 sm:w-20 sm:p-3 sm:text-sm items-center justify-center rounded-xl px-1 py-3 text-center text-xs text-white transition hover:bg-[#673FC7]";
     return (
-        <header className="relative bg-[#0A101E] border-b-[1px] border-slate-500">
+        <header className="relative bg-[#0A101E] border-b border-slate-500">
             <div className="w-full mx-auto flex flex-row items-center justify-between px-6 h-20">
                 <div className="flex flex-row justify-center items-center gap-2">
                     <Image
-                        src="/film-reel.png"
+                        src="/film-reel-purple.png"
                         width={64}
                         height={64}
                         className="h-16 w-16"
@@ -30,7 +30,7 @@ const Navbar = () => {
                         className="text-center text-base font-bold text-white sm:text-lg" 
                         href={session ? "/users" : "/"}
                     >
-                        Movie<span className="text-blue-400">Discovery</span>
+                        Movie<span className="text-violet-400">Discovery</span>
                     </Link>
                 </div>
 
