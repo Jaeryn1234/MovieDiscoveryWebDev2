@@ -42,8 +42,8 @@ const Movies = () => {
         if (!genres.includes(movies[i].genre)) { //if the genres list does not include the movies list genre yet
             genres.push(movies[i].genre); //then push it to genres list
         }
-        genres.sort()
     }
+    genres.sort()
 
     const handleEdit = (movie: Movie) => {
         setEditingMovie(movie);
