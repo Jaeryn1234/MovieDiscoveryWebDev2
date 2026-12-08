@@ -1,4 +1,4 @@
-export type Profile {
+export type Profile = {
     profile_id: string;
     role_id: number;
     first_name: string;
