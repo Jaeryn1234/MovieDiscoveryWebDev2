@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {useContext, useState} from "react";
-import {Home, Users, LogOut, Film, Settings, Files} from "lucide-react" //got from ai
+import {Home, Users, LogOut, Film, Settings, Files, Store} from "lucide-react" //got from ai
 import {AuthContext} from "@/components/AuthProvider";
 
 const SideBar = () => {
@@ -49,6 +49,14 @@ const SideBar = () => {
                 >
                     <Users size={20}/>
                     <span className="hidden sm:inline">Manage Users</span>
+                </Link>
+
+                {/* Opens the customer side of the website (Home, Browse, Watchlist) so the admin can see what customers see */}
+                <Link href="/users"
+                    className={`${design} bg-[#673FC7] hover:bg-[#5a35b0]`}
+                >
+                    <Store size={20}/>
+                    <span className="hidden sm:inline">Customer Portal</span>
                 </Link>
 
                 <div className="w-full border-t-2 border-slate-500 pt-2">

@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* "short:" classes only apply on short screens (like a laptop), e.g. short:text-4xl */
+@custom-variant short (@media (max-height: 760px));

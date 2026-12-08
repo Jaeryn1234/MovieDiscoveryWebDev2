@@ -46,7 +46,7 @@ export const POST = async (request: Request, { params }: RouteProps) => {
 
   const { data, error } = await supabaseAs(authHeader)
     .from("comments")
-    .insert({ movie_id: movieId, content: result.data.content })
+    .insert({ movie_id: movieId, content: result.data.content, rating: result.data.rating })
     .select()
     .single();
 

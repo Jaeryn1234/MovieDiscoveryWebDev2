@@ -33,6 +33,10 @@ const Movies = () => {
     const browsePage = pathname === "/browse";
     const home = pathname === "/";
     const userHome = pathname === "/users";
+    const adminPage = pathname.startsWith("/admin");
+    // Admins only get the Add / Edit / Delete tools on the admin pages.
+    // On the customer pages (Home, Browse) they see exactly what customers see.
+    const showAdminTools = isAdmin && adminPage;
 
     for (let i = 0; i < movies.length; i++) { //goes through each movie one at a time
         if (!genres.includes(movies[i].genre)) { //if the genres list does not include the movies list genre yet
@@ -88,14 +92,14 @@ const Movies = () => {
                 <p className="text-center text-slate-500">No movies yet.</p>
             )}
 
-            {isAdmin || browsePage ? (
+            {adminPage || browsePage ? (
                 <>
                     <div className="mt-5 flex flex-row items-center gap-3">
                         <SearchBar
                             query={query}
                             setQuery={setQuery}
                         />
-                        {isAdmin && (
+                        {showAdminTools && (
                             <div className="mb-7">
                                 <Add
                                     showForm={showAddForm}
@@ -119,6 +123,7 @@ const Movies = () => {
                         query={query}
                         selectedGenre={activeGenre}
                         onSelectMovie={setSelectedMovie}
+                        showAdminTools={showAdminTools}
                         editingMovie={editingMovie}
                         setEditingMovie={setEditingMovie}
                         setMovies={setMovies}

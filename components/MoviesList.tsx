@@ -12,6 +12,7 @@ type MoviesListProps = {
     query: string;
     selectedGenre: string;
     onSelectMovie: (movie: Movie) => void; // opens the movie details pop-up
+    showAdminTools: boolean; // show Edit / Delete (only for admins on the admin pages)
     editingMovie: Movie | null;
     setEditingMovie: Dispatch<SetStateAction<Movie | null>>;
     setMovies: Dispatch<SetStateAction<Movie[]>>;
@@ -23,12 +24,13 @@ const MoviesList = ({
     query,
     selectedGenre,
     onSelectMovie,
+    showAdminTools,
     editingMovie,
     setEditingMovie,
     setMovies,
 }: MoviesListProps) => {
 
-    const { profile, session } = useContext(AuthContext);
+    const { session } = useContext(AuthContext);
 
     const buttonClass = "w-full rounded-lg px-4 py-2 font-semibold text-white transition cursor-pointer";
 
@@ -110,7 +112,7 @@ const MoviesList = ({
                             {movie.age_rating}
                         </p>
 
-                        {profile?.role_id === 1 && (
+                        {showAdminTools && (
                             <div className="mt-5 flex gap-2">
                                 <button
                                     type="button"
