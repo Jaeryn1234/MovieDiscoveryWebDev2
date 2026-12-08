@@ -39,6 +39,13 @@ const Navbar = () => {
 
                         <Link className={links} href="/browse">Browse</Link>
 
+                        <Link className={links} href="/watchlist">Watchlist</Link>
+
+                        {/* Only admins see this: takes them back to the admin dashboard */}
+                        {profile?.role_id === 1 && (
+                            <Link className={links + " border border-[#673FC7]"} href="/admin">Admin</Link>
+                        )}
+
                         <button
                             onClick={handleLogOut}
                             className="text-sm font-semibold text-white border border-slate-300 px-3 py-1 rounded-full cursor-pointer"

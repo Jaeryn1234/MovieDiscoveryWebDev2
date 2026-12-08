@@ -4,10 +4,15 @@ import { Movie } from "@/types/movies";
 import { AuthContext } from "@/components/AuthProvider";
 import { useContext, Dispatch, SetStateAction } from "react";
 import MovieForm from "@/components/MovieForm";
+import MoviePoster from "@/components/MoviePoster";
+import { splitGenres } from "@/lib/genres";
 
 type MoviesListProps = {
     movies: Movie[];
     query: string;
+    selectedGenre: string;
+    onSelectMovie: (movie: Movie) => void; // opens the movie details pop-up
+    showAdminTools: boolean; // show Edit / Delete (only for admins on the admin pages)
     editingMovie: Movie | null;
     setEditingMovie: Dispatch<SetStateAction<Movie | null>>;
     setMovies: Dispatch<SetStateAction<Movie[]>>;
@@ -17,25 +22,33 @@ type MoviesListProps = {
 const MoviesList = ({
     movies,
     query,
+    selectedGenre,
+    onSelectMovie,
+    showAdminTools,
     editingMovie,
     setEditingMovie,
     setMovies,
 }: MoviesListProps) => {
 
-    const { profile, session } = useContext(AuthContext);
+    const { session } = useContext(AuthContext);
 
     const buttonClass = "w-full rounded-lg px-4 py-2 font-semibold text-white transition cursor-pointer";
 
-    const matching = movies.filter((movie) =>
-        movie.title.toLowerCase().includes(query.toLowerCase()) ||
-        movie.genre.toLowerCase().includes(query.toLowerCase()) ||
-        String(movie.release_year).includes(query) ||
-        String(movie.rating).includes(query) ||
-        movie.age_rating.toLowerCase().includes(query.toLowerCase()) ||
-        movie.description.toLowerCase().includes(query.toLowerCase()) ||
-        movie.cast.toLowerCase().includes(query.toLowerCase()) ||
-        movie.content_advisory.toLowerCase().includes(query.toLowerCase())
-    );
+    // Split what the user typed into words, e.g. "wolf street" -> ["wolf", "street"].
+    // Extra spaces are ignored.
+    const searchWords = query.toLowerCase().split(" ").filter((word) => word !== "");
+
+    const matching = movies.filter((movie) => {
+        const title = movie.title.toLowerCase();
+
+        // Every typed word must appear somewhere in the movie's name,
+        // so "wolf street" finds "The Wolf of Wall Street"
+        const matchesSearch = searchWords.every((word) => title.includes(word));
+
+        const matchesGenre = selectedGenre === "All" || splitGenres(movie.genre).includes(selectedGenre);
+
+        return matchesSearch && matchesGenre;
+    });
 
     const handleEdit = (movie: Movie) => {
         setEditingMovie(movie);
@@ -57,6 +70,10 @@ const MoviesList = ({
 
     return (
         <section className="pb-10 mt-5">
+            {movies.length > 0 && matching.length === 0 && (
+                <p className="text-center text-slate-400">No movies found. Try a different name or genre.</p>
+            )}
+
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {matching.map((movie) => (
                     <li
@@ -68,29 +85,13 @@ const MoviesList = ({
                                 : "border-slate-200")
                         }
                     >
-                        {/* Show fallback text when the poster is missing or fails to load. */}
-                        <div className="relative mx-auto mb-4 aspect-[2/3] w-full max-w-64 overflow-hidden rounded-lg">
-                            {movie.image_url && (
-                                <img
-                                    src={movie.image_url}
-                                    alt={"Poster for " + movie.title}
-                                    className="absolute inset-0 h-full w-full object-contain"
-                                    onError={(e) => {
-                                        e.currentTarget.classList.add("hidden");
-                                        e.currentTarget.nextElementSibling?.classList.remove("hidden");
-                                    }}
-                                />
-                            )}
-
-                            <span
-                                className={
-                                    "absolute inset-0 flex items-center justify-center text-sm text-slate-400" +
-                                    (movie.image_url ? " hidden" : "")
-                                }
-                            >
-                                No picture
-                            </span>
-                        </div>
+                        {/* Clicking the poster opens the movie's details */}
+                        <MoviePoster
+                            title={movie.title}
+                            imageUrl={movie.image_url}
+                            onClick={() => onSelectMovie(movie)}
+                            className="mx-auto mb-4 max-w-64"
+                        />
 
                         <p className="text-lg font-bold text-slate-900 mb-2">
                             {movie.title}
@@ -111,7 +112,7 @@ const MoviesList = ({
                             {movie.age_rating}
                         </p>
 
-                        {profile?.role_id === 1 && (
+                        {showAdminTools && (
                             <div className="mt-5 flex gap-2">
                                 <button
                                     type="button"
