@@ -34,18 +34,24 @@ const MoviesList = ({
 
     const buttonClass = "w-full rounded-lg px-4 py-2 font-semibold text-white transition cursor-pointer";
 
-    // Split what the user typed into words, e.g. "wolf street" -> ["wolf", "street"].
-    // Extra spaces are ignored.
-    const searchWords = query.toLowerCase().split(" ").filter((word) => word !== "");
+    const search = query.trim().toLowerCase();
 
+    //makes search filter look at all movie details
     const matching = movies.filter((movie) => {
-        const title = movie.title.toLowerCase();
+        const matchesSearch =
+            search === "" ||
+            movie.title.toLowerCase().includes(search) ||
+            movie.genre.toLowerCase().includes(search) ||
+            String(movie.release_year) === search ||
+            String(movie.rating) === search ||
+            movie.age_rating.toLowerCase().includes(search) ||
+            movie.description.toLowerCase().includes(search) ||
+            movie.cast.toLowerCase().includes(search) ||
+            movie.content_advisory.toLowerCase().includes(search);
 
-        // Every typed word must appear somewhere in the movie's name,
-        // so "wolf street" finds "The Wolf of Wall Street"
-        const matchesSearch = searchWords.every((word) => title.includes(word));
-
-        const matchesGenre = selectedGenre === "All" || splitGenres(movie.genre).includes(selectedGenre);
+        const matchesGenre =
+            selectedGenre === "All" ||
+            splitGenres(movie.genre).includes(selectedGenre);
 
         return matchesSearch && matchesGenre;
     });
