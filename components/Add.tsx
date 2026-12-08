@@ -1,5 +1,4 @@
 import MovieForm from '@/components/MovieForm';
-import {Movie} from '@/types/movies';
 
 interface AddProps {
     showForm: boolean;
@@ -9,7 +8,7 @@ interface AddProps {
 
 const Add = ({showForm, setShowForm, onMovieAdded}: AddProps) => {
 
-    const handleAdd = (movie: Movie) => {
+    const handleAdd = () => {
         onMovieAdded();
         setShowForm(false);
     };

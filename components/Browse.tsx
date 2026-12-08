@@ -1,6 +1,4 @@
 import SearchBar from '@/components/SearchBar';
-import SearchButton from '@/components/SearchButton'
-import Dropdown from '@/components/Dropdown';
 
 type BrowseProps = {
     query: string;

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {useRouter} from 'next/navigation';
 import {useContext, useEffect} from "react";
 import {useForm, SubmitHandler} from 'react-hook-form';
@@ -39,7 +40,7 @@ const SignupForm = () => {
         if (session && profile) {
             if(profile.role_id === 1){
                 router.replace("/admin"); 
-            } else if (profile.role_id = 2){
+            } else if (profile.role_id === 2){
                 router.replace("/users");
             }
         }
@@ -55,9 +56,12 @@ const SignupForm = () => {
             {/*absolute doesnt totally depend on relative, but it needs a positioning reference to know where to position itself like inset-0 sets it top, right, bottom, and left offsets to zero so that the image fills the section (inset uses the reference - relative) (absolute can also work by itself)*/}
            {/*inset-0 stretches the image to all four edges of the section */}
            {/*Now form is the only normal flex-item, so items-center and justify-center center it in the section  */}
-           <img
+           <Image
                 src="/signup.png"
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                fill
+                sizes="100vw"
+                loading="eager"
+                className="object-cover object-center"
                 alt="Movie background"
             />
 
@@ -81,8 +85,10 @@ const SignupForm = () => {
                 className="z-10 w-[min(90vw,32rem)] flex flex-col rounded-xl border border-slate-300 bg-[#0A101E] px-6 py-2"
             >
                 <div className="flex justify-center">
-                    <img
+                    <Image
                         src="/film-reel.png"
+                        width={120}
+                        height={120}
                         className="h-30 w-30"
                         alt="Film reel"
                     />

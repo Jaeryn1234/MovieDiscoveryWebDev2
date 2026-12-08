@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import {useContext, useEffect} from "react";
 import {useRouter} from 'next/navigation';
 import {useForm, SubmitHandler} from 'react-hook-form';
@@ -43,9 +44,12 @@ const LoginForm = () => {
     return (
         <section className="relative flex min-h-screen w-full items-center justify-center">
 
-            <img
+            <Image
                 src="/signin.png"
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                fill
+                sizes="100vw"
+                loading="eager"
+                className="object-cover object-center"
                 alt="Movie background"
             />
 
@@ -54,8 +58,10 @@ const LoginForm = () => {
                 className="z-10 flex w-[min(90vw,32rem)] flex-col rounded-xl border border-slate-300 bg-[#0A101E] px-6 py-2"
             >
                 <div className="flex justify-center">
-                    <img
+                    <Image
                         src="/film-reel.png"
+                        width={120}
+                        height={120}
                         className="h-30 w-30"
                         alt="Film reel"
                     />
@@ -103,7 +109,7 @@ const LoginForm = () => {
                             <p className="text-slate-400">or</p>
                             <span className="flex-1 border-t border-slate-600"></span>
                         </div>
-                        <p className="text-slate-400 mt-4">Don't have an account? <Link href="/signUp" className="text-blue-600 hover:underline transition">Sign Up</Link></p>
+                        <p className="text-slate-400 mt-4">Don&apos;t have an account? <Link href="/signUp" className="text-blue-600 hover:underline transition">Sign Up</Link></p>
                     </div>
                 </div>
 

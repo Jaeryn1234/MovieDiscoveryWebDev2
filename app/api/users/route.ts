@@ -1,6 +1,4 @@
 import { supabaseAs } from "@/lib/supabase";
-import { supabase } from "@/lib/supabase";
-import { profileSchema } from "@/schemas/profiles";
 
 export const GET = async (request: Request) => {
     // Get the user's authorization token

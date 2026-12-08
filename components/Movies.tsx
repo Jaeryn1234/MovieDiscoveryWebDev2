@@ -45,10 +45,6 @@ const Movies = () => {
     }
     genres.sort()
 
-    const handleEdit = (movie: Movie) => {
-        setEditingMovie(movie);
-    };
-
     // ----- Load movies from the API -----
     useEffect(() => {
         const loadMovies = async () => {
@@ -137,12 +133,12 @@ const Movies = () => {
                             <div className="border-l-8 border-[#673FC7] w-1 h-12 rounded-2xl mb-4 mt-5 flex items-center"></div>
                             <h2 className="text-2xl font-bold text-white mx-4 mt-6">{genre}</h2>
                         </div>
-                        <ul className="flex gap-6 overflow-x-auto [scrollbar-width:none] pb-4 "> {/*scrollbar-width:none got from ai. This hides the scrollbar */}
+                        <ul className="flex gap-6 overflow-x-auto scrollbar-none pb-4 "> {/*scrollbar-none (scrollbar-width: none) got from ai. This hides the scrollbar */}
                             {organizeByGenre(genre).map((movie) => (
                                 <li
                                     key={movie.id}
                                     className={
-                                        "flex flex-col w-77 h-[32rem] flex-shrink-0 bg-white rounded-xl border p-4 shadow-sm " +
+                                        "flex flex-col w-77 h-128 shrink-0 bg-white rounded-xl border p-4 shadow-sm " +
                                         (editingMovie?.id === movie.id
                                             ? "border-blue-500"
                                             : "border-slate-200")

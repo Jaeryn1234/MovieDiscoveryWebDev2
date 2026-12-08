@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Info, Star } from "lucide-react";
 import { Movie } from "@/types/movies";
 import { splitGenres } from "@/lib/genres";
@@ -56,9 +57,12 @@ const Hero = ({heading, subheading, children}: HeaderProps) => {
                 // No movies (still loading, or none in the database): once loading is done, show the original background picture
                 fallback={loaded && (
                     <>
-                        <img
+                        <Image
                             src="/hero.jpg"
-                            className="absolute inset-0 h-full w-full object-cover object-center"
+                            fill
+                            sizes="100vw"
+                            loading="eager"
+                            className="object-cover object-center"
                             alt="Movie background"
                         />
                         <div className="absolute inset-0 bg-black/50"></div>

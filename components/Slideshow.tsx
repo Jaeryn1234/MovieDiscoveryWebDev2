@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 // Anything the slideshow shows needs an id, a title and a picture (Movie and UpcomingMovie both have these)
@@ -179,10 +180,12 @@ const Slideshow = <T extends SlideItem>({
                     >
                         {/* Blurred, zoomed-in copy of the poster (a purple glow if there is no picture) */}
                         {item.image_url ? (
-                            <img
+                            <Image
                                 src={item.image_url}
                                 alt=""
-                                className="absolute inset-0 h-full w-full scale-110 object-cover blur-sm"
+                                fill
+                                unoptimized // posters can be any web address, so they are loaded as-is (see MoviePoster)
+                                className="scale-110 object-cover blur-sm"
                             />
                         ) : (
                             <div className="absolute inset-0 bg-linear-to-bl from-[#673FC7]/40 to-[#0A101E]" />

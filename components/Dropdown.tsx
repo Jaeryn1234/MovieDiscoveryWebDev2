@@ -1,6 +1,6 @@
 "use client"
 
-import {useState, useEffect} from 'react';
+import {useState} from 'react';
 import {FaCaretDown} from 'react-icons/fa';
 
 interface DropdownProps {
@@ -16,12 +16,8 @@ const Dropdown = ({topic}: DropdownProps) => {
     // Stores the selected option
     const [selected, setSelected] = useState(topic);
 
-    const [currentYear, setCurrentYear] = useState(1878);
-
-    //get the current year after the component loads in the browser. server like next.js and browser like chrome, useEffect makes sure the date is up to date as it runs once when the component mounts
-    useEffect(() => {
-        setCurrentYear(new Date().getFullYear());
-    }, []);
+    //the year options are only shown after the user opens the dropdown in the browser, so reading the date here is safe
+    const currentYear = new Date().getFullYear();
 
     // Genre options
     const genres = [

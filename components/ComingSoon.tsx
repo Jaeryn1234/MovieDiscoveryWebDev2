@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Calendar } from "lucide-react";
 import { UpcomingMovie } from "@/types/upcoming";
 import { splitGenres } from "@/lib/genres";
@@ -75,9 +76,12 @@ const ComingSoon = () => {
                 <>
                     {!loading && (
                         <>
-                            <img
+                            <Image
                                 src="/hero.jpg"
-                                className="absolute inset-0 h-full w-full object-cover object-center"
+                                fill
+                                sizes="100vw"
+                                loading="eager"
+                                className="object-cover object-center"
                                 alt="Movie background"
                             />
                             <div className="absolute inset-0 bg-black/60"></div>

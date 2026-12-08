@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 type MoviePosterProps = {
     title: string;
@@ -19,10 +20,14 @@ const MoviePoster = ({ title, imageUrl, onClick, fit = "contain", className = ""
     const boxClass = "relative block aspect-[2/3] w-full overflow-hidden rounded-lg " + className;
 
     const content = showImage ? (
-        <img
+        // unoptimized: posters can be any web address an admin enters, so they are loaded as-is
+        // instead of going through Next.js image optimization (which only allows listed websites)
+        <Image
             src={imageUrl}
             alt={"Poster for " + title}
-            className={"absolute inset-0 h-full w-full " + (fit === "cover" ? "object-cover" : "object-contain")}
+            fill
+            unoptimized
+            className={fit === "cover" ? "object-cover" : "object-contain"}
             onError={() => setFailedUrl(imageUrl)}
         />
     ) : (
