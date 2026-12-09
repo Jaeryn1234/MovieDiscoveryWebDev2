@@ -1,10 +1,3 @@
-/**
- * Author: Jaeryn, Bao Nguyen
- * Date: December 8, 2026
- * Program: This route reads all user profiles.
- * GET accepts a bearer token and returns every profile with its role name, ordered by last name.
- * Returns an error message with an appropriate HTTP status on failure.
- */
 
 import { supabaseAs } from "@/lib/supabase";
 

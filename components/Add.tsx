@@ -1,9 +1,3 @@
-/**
- * Author: Jaeryn, Bao Nguyen
- * Date: December 8, 2026
- * Program: This component shows the "+ Add Movie" button for admins.
- * Clicking it opens MovieForm in a pop-up; after saving it calls onMovieAdded and closes.
- */
 
 import MovieForm from '@/components/MovieForm';
 
