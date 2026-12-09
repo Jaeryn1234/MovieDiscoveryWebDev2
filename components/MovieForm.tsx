@@ -1,10 +1,4 @@
-/**
- * Author: Jaeryn, Bao Nguyen
- * Date: December 8, 2026
- * Program: This component is the form to add or edit a movie.
- * It accepts an optional movie (edit mode), onSave and onHide.
- * It validates with movieSchema, can upload a poster, then sends POST or PATCH to /api/movies.
- */
+
 
 "use client";
 

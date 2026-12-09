@@ -1,10 +1,4 @@
-/**
- * Author: Jaeryn, Bao Nguyen
- * Date: December 8, 2026
- * Program: This component is the sign-in form.
- * It validates email and password with signInSchema and signs the user in.
- * After sign-in, admins go to /admin and users go to /users.
- */
+
 
 "use client";
 
