@@ -1,3 +1,10 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This component is the admin sidebar.
+ * It links to Dashboard, Manage Movies, Manage Users and the Customer Portal, and has a Log Out button.
+ */
+
 "use client";
 
 import Link from "next/link";

@@ -1,3 +1,10 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This component shows a movie poster.
+ * It accepts a title, image URL and optional onClick; shows "No picture" if the image is missing or fails.
+ */
+
 "use client";
 
 import { useState } from "react";

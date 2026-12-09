@@ -1,3 +1,10 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: Helper functions for movie genres.
+ * splitGenres turns "Action, Drama" into a list; getAllGenres returns every genre sorted A-Z.
+ */
+
 import { Movie } from "@/types/movies";
 
 // Some movies have more than one genre, e.g. "Action, Adventure, Sci-Fi".

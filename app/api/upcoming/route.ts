@@ -1,3 +1,11 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This route reads upcoming movies.
+ * GET accepts no input and returns movies that are not out yet, soonest first.
+ * Returns an error message with status 500 if the query fails.
+ */
+
 import { supabase } from "@/lib/supabase";
 
 // Coming soon movies, soonest first. Movies that are already out are left out.

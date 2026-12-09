@@ -1,3 +1,11 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This file has two star components.
+ * StarRating shows a read-only 1-5 star rating.
+ * StarRatingInput lets the user click stars to choose a rating.
+ */
+
 "use client";
 
 import { useState } from "react";

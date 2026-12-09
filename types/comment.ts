@@ -1,3 +1,9 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: The Comment type, matching a row in the comments table.
+ */
+
 export type Comment = {
     id: number;
     movie_id: number;

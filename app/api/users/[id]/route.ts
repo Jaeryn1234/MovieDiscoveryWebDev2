@@ -1,3 +1,12 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This route updates and deletes one user profile.
+ * PATCH accepts a bearer token and profile data, validates it with profileSchema, then updates the name and role.
+ * DELETE accepts a bearer token, checks the requester is an admin, then deletes the user's account.
+ * The handlers return JSON on success or an error message with an appropriate HTTP status.
+ */
+
 import { createClient } from "@supabase/supabase-js";
 import { supabase, supabaseAs } from "@/lib/supabase";
 import { profileSchema } from "@/schemas/profiles";

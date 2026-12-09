@@ -1,3 +1,11 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This component is a full-size slideshow used by Hero and ComingSoon.
+ * It accepts items and a renderSlide function, and moves to the next slide every few seconds.
+ * It supports arrows, dots, swiping and pausing.
+ */
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";

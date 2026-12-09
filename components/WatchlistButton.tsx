@@ -1,3 +1,10 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This component adds or removes a movie from the user's watchlist.
+ * It accepts a movieId; guests see a link to sign in instead.
+ */
+
 "use client";
 
 import Link from "next/link";

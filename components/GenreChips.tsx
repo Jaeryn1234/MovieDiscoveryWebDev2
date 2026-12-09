@@ -1,3 +1,10 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This component shows a row of genre filter buttons plus "All".
+ * It accepts the genre list, the selected genre and a setter to change it.
+ */
+
 type GenreChipsProps = {
     genres: string[];
     selectedGenre: string;

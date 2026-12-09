@@ -1,3 +1,10 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 7, 2026
+ * Program: This component is the admin's Manage Users list.
+ * It loads all profiles from /api/users and lets the admin search, edit or delete users.
+ */
+
 "use client";
 
 import { useState, useEffect } from "react";

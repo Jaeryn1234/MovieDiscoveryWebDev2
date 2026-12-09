@@ -1,3 +1,11 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This page shows the signed-in user's watchlist.
+ * It loads saved movies from /api/watchlist using the session token.
+ * Users can open a movie's details or remove it; guests are asked to sign in.
+ */
+
 "use client";
 
 import Link from "next/link";

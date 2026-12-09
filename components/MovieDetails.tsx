@@ -1,3 +1,11 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This component is a pop-up with a movie's full details.
+ * It accepts a movie and onClose, and shows the poster, info, watchlist button and comments.
+ * It closes on Escape or a click on the background.
+ */
+
 "use client";
 
 import { useEffect } from "react";

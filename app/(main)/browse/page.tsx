@@ -1,3 +1,10 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 7, 2026
+ * Program: This page is the Browse page.
+ * It shows the Coming Soon slideshow followed by the searchable movie list.
+ */
+
 "use client";
 
 import Movies from "@/components/Movies";

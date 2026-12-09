@@ -1,3 +1,10 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: Global styles for the app.
+ * Imports Tailwind CSS and adds a "short:" variant for short screens.
+ */
+
 @import "tailwindcss";
 
 /* "short:" classes only apply on short screens (like a laptop), e.g. short:text-4xl */
