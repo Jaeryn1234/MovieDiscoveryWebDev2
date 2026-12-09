@@ -8,6 +8,15 @@
 
 "use client";
 
+/**
+ * Author: Jaeryn
+ * Date: December 4, 2026
+ * Program: SignupForm collects the details required to create an account.
+ * It uses AuthContext for registration, current session and profile data, and server errors.
+ * React Hook Form and the sign-up Zod schema validate names, email, password, and confirmation.
+ * The authentication provider submits valid registration data and reports any server error.
+ * It renders the registration fields, feedback, and a link for existing account holders.
+ */
 import Link from "next/link";
 import Image from "next/image";
 import {useRouter} from 'next/navigation';
@@ -21,10 +30,12 @@ const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 text-whi
 const errorClass = "text-sm text-rose-600 mt-1";
 
 const SignupForm = () => {
+    // Read authentication state and prepare role-based navigation.
     const {session, profile, serverError, handleSignUp} = useContext(AuthContext);
 
     const router = useRouter();
 
+    // Register the form fields and validate them with the sign-up schema.
     const {
         register,
         handleSubmit,
@@ -38,10 +49,12 @@ const SignupForm = () => {
         },
     });
 
+    // Send validated registration data to the shared authentication provider.
     const onSubmit: SubmitHandler<SignUpForm> = async (data) => {
         await handleSignUp(data);
     }
 
+    // Route an authenticated user to the area for their profile role.
     //Purpose: automatically redirect a user to /admin page when they have an active session
     //Dependencies: the effect runs again when either session, router, or profile changes
     useEffect(() => {
@@ -54,6 +67,7 @@ const SignupForm = () => {
         }
     }, [session, profile, router]);
 
+    // Render registration fields, validation feedback, and sign-in navigation.
     return (
         //by default flex uses flex-direction row, so without absolute, the form is pushed to the side as a row
         //section is mainly the reason why form is centered, because its children are centered

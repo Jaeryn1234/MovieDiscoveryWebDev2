@@ -1,5 +1,15 @@
+/**
+ * Author: Jaeryn
+ * Date: December 1, 2026
+ * Program: This module validates movie data submitted by movie forms and API requests.
+ * Its input is a movie object containing title, genre, year, rating, and descriptive fields.
+ * Zod trims text fields and checks required values, length limits, and numeric ranges.
+ * It also allows the image URL to be omitted, null, or empty while validating supplied URLs.
+ * Successful parsing returns validated movie data; invalid input returns validation issues.
+ */
 import {z} from "zod";
 
+// Validate required movie fields and their accepted ranges.
 export const movieSchema = z.object({
     title: z
         .string()

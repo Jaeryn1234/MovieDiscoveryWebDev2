@@ -14,7 +14,7 @@ import {Home, Users, LogOut, Film, Store} from "lucide-react" //got from ai
 import {AuthContext} from "@/components/AuthProvider";
 
 const SideBar = () => {
-    const [select, setSelect] = useState("dashboard");
+    const [select, setSelect] = useState("movies");
     const {handleLogOut} = useContext(AuthContext);
     const design = "flex h-12 w-full items-center justify-center gap-2 rounded-2xl p-2 sm:justify-start md:h-13 md:gap-3 md:p-4";
 
@@ -36,14 +36,14 @@ const SideBar = () => {
 
             {/*items-stretch is stretching horizontally when flex is flex-col */}
             <div className="flex w-full flex-col items-stretch gap-2 text-sm text-white md:gap-4">
-
+                {/* 
                 <Link href="/admin" 
                     onClick={()=> setSelect('dashboard')}
                     className={`${design} ${select === "dashboard" ? "bg-[#2810af]" : "bg-blue-700"}`}
                 >
                     <Home size={20}/>
-                    <span className="hidden sm:inline">Dashboard</span> {/*hidden hides the text by default on small screens and sm:inline displays the text as inline starting at sm (inline shows the text) inline is also used when you want an element to sit beside other text or elments on the same line (opposite of block)*/}
-                </Link>
+                    <span className="hidden sm:inline">Dashboard</span> //hidden hides the text by default on small screens and sm:inline displays the text as inline starting at sm (inline shows the text) inline is also used when you want an element to sit beside other text or elments on the same line (opposite of block)
+                </Link>*/}
 
                <Link href="/admin/movies" 
                     onClick={()=> setSelect('movies')}

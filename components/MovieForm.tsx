@@ -8,6 +8,15 @@
 
 "use client";
 
+/**
+ * Author: Jaeryn
+ * Date: December 4, 2026
+ * Program: MovieForm creates a movie or edits an existing movie record.
+ * It optionally receives a movie to edit and callbacks for saving or hiding the form.
+ * It validates entered details, obtains the signed-in user's token, and sends a POST or PATCH request.
+ * A selected poster file is uploaded to Supabase Storage and its public URL is included in the request.
+ * On success it returns the saved movie through onSave; failures are shown in the form.
+ */
 import {useState} from "react";
 import {useForm, SubmitHandler} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
@@ -15,6 +24,7 @@ import {movieSchema, MovieZodForm} from "@/schemas/movies"
 import {Movie} from "@/types/movies";
 import {supabase } from "@/lib/supabase";
 
+// Props support both new records and edits of an existing movie.
 interface MovieFormProps {
     movie?: Movie;
     
@@ -35,11 +45,13 @@ const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 text-sla
 const errorClass = "text-sm text-rose-600 mt-1";
 
 const MovieForm = ({movie, onSave, onHide}: MovieFormProps) => { 
+    // Track submission errors and an optional poster file selected for upload.
     const [serverError, setServerError] = useState("");
     const [imageFile, setImageFile] = useState<File | null>(null);
 
     const isEditing = movie !== undefined;
 
+    // Initialize fields from the optional movie and apply the movie validation schema.
     const{
         register,
         handleSubmit,
@@ -61,6 +73,7 @@ const MovieForm = ({movie, onSave, onHide}: MovieFormProps) => {
     });
 
    
+    // Validate, authorize, optionally upload a poster, and save the movie through the API.
     const onSubmit: SubmitHandler<MovieZodForm> = async (data) => {
 
         setServerError("");
@@ -122,6 +135,7 @@ const MovieForm = ({movie, onSave, onHide}: MovieFormProps) => {
 
 
     //Got all upload/image code from AI because we haven't learned this yet and it is not part of the rubric. This is solely for design purposes
+    // Upload a poster to Supabase Storage and return its public URL.
     const uploadPoster = async (file: File) => {
         const fileName = crypto.randomUUID() + "-" + file.name;
 
@@ -136,6 +150,7 @@ const MovieForm = ({movie, onSave, onHide}: MovieFormProps) => {
             .getPublicUrl(data.path).data.publicUrl;
     };
 
+    // Render editable movie fields, errors, and submit/cancel actions.
     return(
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -202,7 +217,7 @@ const MovieForm = ({movie, onSave, onHide}: MovieFormProps) => {
             </div>
 
             <div>
-                <label className={labelClass}>Image URL</label>
+                <label className={labelClass}>Image URL (optional)</label>
                 <input
                     type="url"
                     {...register("image_url")}
