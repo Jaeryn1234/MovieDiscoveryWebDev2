@@ -1,10 +1,4 @@
-/**
- * Author: Jaeryn, Bao Nguyen
- * Date: December 8, 2026
- * Program: This component is the sign-up form.
- * It validates name, email and password with signUpSchema and creates the account.
- * After sign-up, admins go to /admin and users go to /users.
- */
+
 
 "use client";
 
