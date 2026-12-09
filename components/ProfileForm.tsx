@@ -1,3 +1,11 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 7, 2026
+ * Program: This component is the form to edit a user's profile.
+ * It accepts a profile, onSave and onHide, validates with profileSchema,
+ * then sends the changes to /api/users with the session token.
+ */
+
 "use client";
 
 import {useState} from "react";

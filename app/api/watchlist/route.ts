@@ -1,3 +1,12 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This route reads and adds to the signed-in user's watchlist.
+ * GET accepts a bearer token and returns the saved movies, newest first.
+ * POST accepts a bearer token and a movie_id, validates it, then adds the movie.
+ * The handlers return JSON on success or an error message with an appropriate HTTP status.
+ */
+
 import { z } from "zod";
 import { supabase, supabaseAs } from "@/lib/supabase";
 import { Movie } from "@/types/movies";

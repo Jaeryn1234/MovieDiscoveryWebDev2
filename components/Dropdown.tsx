@@ -1,3 +1,10 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This component is a dropdown menu for Genre, Release Year or Rating.
+ * It accepts a topic and shows the matching options; the chosen option replaces the button text.
+ */
+
 "use client"
 
 import {useState} from 'react';

@@ -1,3 +1,11 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This component is the top navigation bar.
+ * Guests see Home, Browse, Sign in and Sign up; signed-in users see Home, Browse, Watchlist and Log Out.
+ * Admins also see an Admin link.
+ */
+
 "use client";
 
 import Link from "next/link";

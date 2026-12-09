@@ -1,3 +1,9 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: Creates a Supabase client for server code, using the request's cookies.
+ */
+
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 

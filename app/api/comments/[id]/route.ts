@@ -1,3 +1,12 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This route deletes a comment.
+ * DELETE accepts a bearer token and a comment id in the URL.
+ * RLS lets users delete only their own comments, and admins delete any comment.
+ * Returns a success message, or an error message with an appropriate HTTP status.
+ */
+
 import { supabaseAs } from "@/lib/supabase";
 
 interface RouteProps {

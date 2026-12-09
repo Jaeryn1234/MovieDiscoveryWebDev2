@@ -1,3 +1,12 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This route checks or removes one movie in the user's watchlist.
+ * GET accepts a bearer token and movie id, and returns whether the movie is saved.
+ * DELETE accepts a bearer token and movie id, and removes the movie from the watchlist.
+ * The handlers return JSON on success or an error message with an appropriate HTTP status.
+ */
+
 import { supabaseAs } from "@/lib/supabase";
 
 // id is the movie's id

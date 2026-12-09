@@ -1,3 +1,11 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This component is the Browse page banner.
+ * It loads upcoming movies from /api/upcoming and shows them in a slideshow
+ * with their release date and a countdown.
+ */
+
 "use client";
 
 import { useEffect, useState } from "react";

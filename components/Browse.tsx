@@ -1,3 +1,10 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This component shows the movie search bar.
+ * It accepts the search query and setQuery from its parent.
+ */
+
 import SearchBar from '@/components/SearchBar';
 
 type BrowseProps = {

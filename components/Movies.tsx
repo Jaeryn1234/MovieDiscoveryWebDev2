@@ -1,3 +1,11 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This component loads all movies from /api/movies and displays them.
+ * On Home it shows rows by genre; on Browse and admin pages it shows search, genre filters and a grid.
+ * Admins on admin pages also get Add, Edit and Delete tools.
+ */
+
 "use client";
 
 import { useState, useEffect, useContext } from "react";

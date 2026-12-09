@@ -1,3 +1,10 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: updateSession refreshes the user's Supabase session on each request
+ * and copies the updated cookies onto the response. Used by proxy.ts.
+ */
+
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 

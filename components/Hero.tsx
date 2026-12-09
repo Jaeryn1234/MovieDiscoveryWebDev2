@@ -1,3 +1,11 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This component is the Home page banner.
+ * It loads movies from /api/movies and shows the highest rated ones in a slideshow.
+ * "More Info" opens the movie's details pop-up.
+ */
+
 "use client";
 
 import { useEffect, useState } from "react";

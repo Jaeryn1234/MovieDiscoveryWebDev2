@@ -1,3 +1,12 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This route reads and creates comments for one movie.
+ * GET accepts a movie id and returns its comments, newest first.
+ * POST accepts a bearer token and comment data, validates it with commentSchema, then inserts it.
+ * The handlers return comment JSON on success or an error message with an appropriate HTTP status.
+ */
+
 import { supabase, supabaseAs } from "@/lib/supabase";
 import { commentSchema } from "@/schemas/comment";
 

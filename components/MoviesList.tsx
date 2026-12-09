@@ -1,3 +1,10 @@
+/**
+ * Author: Jaeryn, Bao Nguyen
+ * Date: December 8, 2026
+ * Program: This component shows the movie grid filtered by search words and genre.
+ * Clicking a poster opens its details; admins can edit or delete movies.
+ */
+
 "use client";
 
 import { Movie } from "@/types/movies";

@@ -1,3 +1,10 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This Zod schema validates a new comment.
+ * Content must be 1-500 characters and rating must be a whole number from 1 to 5.
+ */
+
 import { z } from "zod";
 
 export const commentSchema = z.object({

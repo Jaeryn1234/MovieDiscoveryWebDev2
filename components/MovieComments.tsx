@@ -1,3 +1,11 @@
+/**
+ * Author: Bao Nguyen
+ * Date: December 1, 2026
+ * Program: This component shows a movie's comments and average star rating.
+ * It accepts a movieId; everyone can read comments, and signed-in users can post with a rating.
+ * Users can delete their own comments and admins can delete any comment.
+ */
+
 "use client";
 
 import Link from "next/link";
